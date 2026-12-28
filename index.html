@@ -986,14 +986,14 @@ dialog.sheet[open]{display:block;animation:sheetIn .2s ease-out}
             <div class="deadline">
               <div>
                 <p class="dl-k">의견 제출 마감</p>
-                <p class="dl-v"><span>2026-12-29</span> <span class="dday">D-4</span></p>
+                <p class="dl-v"><span>2026-12-29</span> <span class="dday" id="decreeDday">D-DAY</span></p>
               </div>
               <p class="dl-n">국민참여입법센터에서 누구나 의견을 낼 수 있습니다.</p>
             </div>
             <h4 class="decree-h">입법예고안 핵심</h4>
             <ul class="decree">
-              <li><b>시간</b><p>해진 후 30분부터 해뜨기 전 30분까지 수산자원 포획·채취 금지. 시·도 또는 시·군·구 조례로 기준을 정하면 달리 정할 수 있습니다.</p></li>
-              <li><b>수량</b><p>1인 1일 <span class="hl-amber">5kg</span> 이하 · 소지 <span class="hl-amber">10kg</span> 이하. 품종별 한도(어류 등 5마리, 문어류 3마리, 낙지·오징어류 10마리, 주꾸미 20마리 등)도 정해져 있습니다.</p></li>
+              <li><b>시간</b><p>해진 후 30분부터 해뜨기 전 30분까지 비어업인 포획·채취 금지(시·도·시·군·구 조례로 달리 정할 수 있음). <b>※ 외줄낚시(대낚시·손줄낚시)는 적용 예외</b></p></li>
+              <li><b>수량</b><p>1인 1일 <span class="hl-amber">5kg</span> 이하 · 소지 <span class="hl-amber">10kg</span> 이하. 품종별 한도(어류 등 5마리, 문어류 3마리, 낙지·오징어류 10마리, 주꾸미 20마리 등)도 정해져 있습니다. <b>※ 외줄낚시(대낚시·손줄낚시)는 적용 예외(입법예고안 기준)</b></p></li>
               <li><b>방법</b><p>전기·압축공기 등 동력 사용 금지, 집어등 사용 금지(야간 시야 확보용 휴대용 전등은 가능).</p></li>
               <li><b>시행</b><p>부칙상 <span class="mono">2027-04-01</span> 시행 예정 — 입법예고안 기준이라 확정되지 않았습니다.</p></li>
             </ul>
@@ -2536,7 +2536,7 @@ function initGuides(){
   $('#gList').innerHTML = GUIDES.map(guideCardHTML).join('');
   GUIDES.forEach(function(g){ guideHay[g.id] = hayOfGuide(g); });
   var counts = { all: GUIDES.length };
-  CATS.forEach(function(c){ counts[c.k] = 0; });
+  CATS.forEach(function(c){ if (c.k !== 'all') counts[c.k] = 0; });
   GUIDES.forEach(function(g){ g.cats.forEach(function(c){ counts[c] = (counts[c] || 0) + 1; }); });
   $('#gFilters').innerHTML = CATS.map(function(c){
     return '<button type="button" class="pill" data-gcat="' + c.k + '" aria-pressed="' + (c.k === 'all' ? 'true' : 'false') + '">' +
@@ -2859,7 +2859,22 @@ function initEvents(){
   });
 }
 
+/* 시행령 의견 마감 D-day 자동 계산 (KST 기준) */
+function updateDecreeDday(){
+  var el = document.getElementById('decreeDday');
+  if (!el) return;
+  var now = new Date();
+  var kstNow = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  var today = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
+  var target = new Date(2026, 11, 29);
+  var diff = Math.round((target - today) / 86400000);
+  if (diff > 0) el.textContent = 'D-' + diff;
+  else if (diff === 0) el.textContent = 'D-DAY';
+  else el.textContent = '마감';
+}
+
 /* 시작 */
+updateDecreeDday();
 initEvents();
 refreshRecords();
 initGuides();
