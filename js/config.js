@@ -7,7 +7,7 @@
 var CONFIG = {
   APP_NAME: '새벽출조',
   APP_SUB: 'DAWN FISHING',
-  VERSION: 'v3.0',
+  VERSION: 'v3.0.1',
   DATA_UPDATED: '2026-12-30',
   FONT: "-apple-system,BlinkMacSystemFont,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif",
   YT_CHANNEL: { name: '새벽출조', handle: '@dawnfishingtrip-1986', url: 'https://www.youtube.com/@dawnfishingtrip-1986' },

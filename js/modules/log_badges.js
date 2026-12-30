@@ -527,9 +527,10 @@ function showFormErr(msg){
 }
 function setFormPhoto(dataUrl){
   formPhoto = dataUrl || null;
-  var wrap = $('#fPhotoWrap'), img = $('#fPhotoPrev'), hint = $('#fPhotoHint'), input = $('#fPhoto');
+  var wrap = $('#fPhotoWrap'), img = $('#fPhotoPrev'), hint = $('#fPhotoHint'), input = $('#fPhoto'), fname = $('#fPhotoFileName');
   if (img) img.src = formPhoto || '';
   if (wrap) wrap.hidden = !formPhoto;
+  if (fname) fname.textContent = formPhoto ? '사진 선택됨' : '선택된 사진 없음';
   if (hint) hint.textContent = formPhoto ? '사진이 준비됐어요. 저장하면 480px 썸네일로 기기에만 저장돼요.' : '사진을 고르면 480px 이하 썸네일로 줄여서 이 기기에만 저장해요.';
   if (!formPhoto && input) input.value = '';
 }
@@ -822,6 +823,7 @@ function init(){
   var ec = $('#expCsv'); if (ec) ec.addEventListener('click', function(e){ exportAs('csv', e); });
   var et = $('#expTxt'); if (et) et.addEventListener('click', function(e){ exportAs('txt', e); });
   var fp = $('#fPhoto'); if (fp) fp.addEventListener('change', function(){ if (fp.files && fp.files[0]) onPickPhoto(fp.files[0]); });
+  var fpp = $('#fPhotoPick'); if (fpp && fp) fpp.addEventListener('click', function(){ fp.click(); });
   var fpd = $('#fPhotoDel'); if (fpd) fpd.addEventListener('click', function(){ setFormPhoto(null); });
 
   $$('#chartChips [data-chart]').forEach(function(b){

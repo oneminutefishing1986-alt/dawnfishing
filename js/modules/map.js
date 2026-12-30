@@ -153,7 +153,17 @@ function popupHtml(p){
 function switchToFallback(reason){
   if (leafletState === 'fallback') return;
   leafletState = 'fallback';
-  if (map){ try { map.remove(); } catch (e) {} map = null; }
+  if (map){
+    /* 줌/이동 애니메이션 도중에 지도를 없애면 transitionend 가 끝난 뒤 _leaflet_pos 오류가 나므로 먼저 멈춘다 */
+    try { map.stop(); } catch (e) {}
+    try { map._animatingZoom = false; } catch (e) {}
+    try {
+      var pane = map.getPane && map.getPane('mapPane');
+      if (pane) pane.style.transition = 'none';
+    } catch (e) {}
+    try { map.remove(); } catch (e) {}
+    map = null;
+  }
   markerLayer = null; markers = {};
   var wrap = $('#mapWrap'), fb = $('#mapFallback');
   if (wrap) wrap.hidden = true;

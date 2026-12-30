@@ -27,21 +27,73 @@ var state = {
 };
 
 /* ═══════════ 달 · 물때 (자체 간이 계산, 오프라인 OK) ═══════════ */
+var SYNODIC = 29.530588853;
+/* 음력 초하루(음력 1일)의 양력 날짜 — 한국천문연구원(KASI) 월력요항 2026·2027년 음력표 기준(KST) */
+var LUNAR_MONTH_STARTS = [
+  '2025-12-20', /* 음 2025-11-01 */
+  '2026-01-19', /* 음 2025-12-01 */
+  '2026-02-17', /* 음 2026-01-01 */
+  '2026-03-19',
+  '2026-04-17',
+  '2026-05-17',
+  '2026-06-15',
+  '2026-07-14',
+  '2026-08-13',
+  '2026-09-11',
+  '2026-10-11',
+  '2026-11-09',
+  '2026-12-09', /* 음 2026-11-01 → 12-30 = 음 11/22 */
+  '2027-01-08',
+  '2027-02-07',
+  '2027-03-08',
+  '2027-04-07',
+  '2027-05-06',
+  '2027-06-05',
+  '2027-07-04',
+  '2027-08-02',
+  '2027-09-01',
+  '2027-09-30',
+  '2027-10-29',
+  '2027-11-28',
+  '2027-12-28',
+  '2028-01-27'  /* 음 2028-01-01 (표 끝 기준점) */
+];
+var LUNAR_START_DAYS = LUNAR_MONTH_STARTS.map(function(iso){
+  var p = iso.split('-');
+  return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+});
+function lunarDayForDate(dateObj){
+  var day = Math.floor(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()) / 86400000);
+  var idx = -1;
+  for (var i = 0; i < LUNAR_START_DAYS.length; i++){
+    if (LUNAR_START_DAYS[i] <= day) idx = i; else break;
+  }
+  if (idx < 0) return 0;
+  var ld = day - LUNAR_START_DAYS[idx] + 1;
+  return (ld >= 1 && ld <= 30) ? ld : 0;
+}
+function tideTypeOfLunarDay(ld){
+  if (ld <= 2 || (ld >= 14 && ld <= 17) || ld >= 29) return '사리';
+  if ((ld >= 6 && ld <= 9) || (ld >= 21 && ld <= 24)) return '조금';
+  return '중물때';
+}
+function phaseOfFrac(frac){
+  if (frac < 0.025 || frac > 0.975) return '삭(신월)';
+  if (frac < 0.21) return '초승달';
+  if (frac < 0.29) return '상현달';
+  if (frac < 0.46) return '차오르는 달';
+  if (frac < 0.54) return '보름달(망)';
+  if (frac < 0.71) return '기우는 달';
+  if (frac < 0.79) return '하현달';
+  return '그믐달';
+}
 function moonInfo(nowMs){
-  var syn = 29.530588853;
+  var syn = SYNODIC;
   var ref = Date.UTC(2000, 0, 6, 18, 14, 0);
   var age = ((((nowMs - ref) / 86400000) % syn) + syn) % syn;
   var frac = age / syn;
   var illum = Math.round((1 - Math.cos(2 * Math.PI * frac)) / 2 * 100);
-  var phase;
-  if (frac < 0.025 || frac > 0.975) phase = '삭(신월)';
-  else if (frac < 0.21) phase = '초승달';
-  else if (frac < 0.29) phase = '상현달';
-  else if (frac < 0.46) phase = '차오르는 달';
-  else if (frac < 0.54) phase = '보름달(망)';
-  else if (frac < 0.71) phase = '기우는 달';
-  else if (frac < 0.79) phase = '하현달';
-  else phase = '그믐달';
+  var phase = phaseOfFrac(frac);
   var tide;
   if (frac < 0.07 || frac > 0.93 || Math.abs(frac - 0.5) < 0.07) tide = '사리';
   else if (Math.abs(frac - 0.25) < 0.07 || Math.abs(frac - 0.75) < 0.07) tide = '조금';
@@ -50,10 +102,19 @@ function moonInfo(nowMs){
   if (lunarDay > 30) lunarDay = 30;
   return { age: age, frac: frac, illum: illum, phase: phase, tide: tide, lunarDay: lunarDay };
 }
-/* KST 정오 기준 그 날짜의 달·물때 */
+/* 그 날짜(KST) 기준 달·물때 — 홈 카드와 물때 계산기가 함께 쓰는 유일한 기준 */
 function moonInfoForDate(dateObj){
-  var ms = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 3, 0, 0);
-  return moonInfo(ms);
+  var ms = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 3, 0, 0); /* KST 정오 */
+  var m = moonInfo(ms);
+  var ld = lunarDayForDate(dateObj);
+  if (ld > 0){
+    m.lunarDay = ld;
+    m.tide = tideTypeOfLunarDay(ld);
+    m.frac = ((ld - 1) + 0.5) / SYNODIC;
+    m.illum = Math.round((1 - Math.cos(2 * Math.PI * m.frac)) / 2 * 100);
+    m.phase = phaseOfFrac(m.frac);
+  }
+  return m;
 }
 function tideTimes(lunarDay, shift){
   var period = 12.42;
@@ -358,7 +419,7 @@ function load(force){
 
 function compute(){
   var act = state.active;
-  var tide = moonInfo(Date.now());
+  var tide = moonInfoForDate(DU.kstDateObj());
   state.tide = tide;
   if (!state.fc){ state.calc = null; return; }
   var fc = state.fc, marine = state.marine;
@@ -389,7 +450,7 @@ function compute(){
 /* ═══════════ 렌더 ═══════════ */
 function renderTide(){
   var act = state.active;
-  var tide = moonInfo(Date.now());
+  var tide = moonInfoForDate(DU.kstDateObj());
   state.tide = tide;
   var tt = tideTimes(tide.lunarDay, act.tideShift);
   var moon = $('#moonSvg');
@@ -764,7 +825,7 @@ function quickScore(spot){
         if (w.wind == null) w.wind = 0;
         if (w.precip == null) w.precip = 0;
         if (w.temp == null) w.temp = 0;
-        var sc = scoreWx(w, moonInfo(Date.now()).tide, spot.sea);
+        var sc = scoreWx(w, moonInfoForDate(DU.kstDateObj()).tide, spot.sea);
         resolve({ score: sc.score, source: 'cache' });
         return;
       }
@@ -791,7 +852,7 @@ function quickScore(spot){
         temp: cur.temperature_2m != null ? cur.temperature_2m : 0,
         wave: wave
       };
-      var sc = scoreWx(w, moonInfo(Date.now()).tide, spot.sea);
+      var sc = scoreWx(w, moonInfoForDate(DU.kstDateObj()).tide, spot.sea);
       resolve({ score: sc.score, source: 'live' });
     }).catch(function(){ resolve(null); });
   });
@@ -824,6 +885,8 @@ function initRegionSelect(){
     state.active = regionToActive(regionById(state.regionId));
     state.fc = null; state.marine = null; state.calc = null; state.loaded = false; state.err = null;
     load(false);
+    /* 물때 계산기 등 다른 화면도 같은 해역으로 따라오게 알림 */
+    try { window.dispatchEvent(new CustomEvent('dawn:regionchange', { detail: { regionId: state.regionId } })); } catch (e) {}
   });
 }
 function init(){
@@ -866,7 +929,7 @@ return {
   init: init, load: load, onShow: onShow, redraw: drawGraphs,
   setSpot: setSpot, clearSpot: clearSpot, getActive: getActive,
   currentSpot: currentSpot, currentCalc: currentCalc, currentScore: currentScore, isSpotMode: isSpotMode,
-  tideForDate: tideForDate, moonInfo: moonInfo, tideTimes: tideTimes, scoreWx: scoreWx, gradeOf: gradeOf,
+  tideForDate: tideForDate, moonInfo: moonInfo, moonInfoForDate: moonInfoForDate, tideTimes: tideTimes, scoreWx: scoreWx, gradeOf: gradeOf,
   barColor: barColor, quickScore: quickScore, openReason: openReason
 };
 })();

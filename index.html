@@ -276,13 +276,40 @@
     </a>
     <div class="appbar-right">
       <span class="net-chip" id="netChip" title="인터넷 연결 상태"><span class="dot"></span><span id="netChipText">온라인</span></span>
-      <span class="ver-chip" id="verChip" title="버전 v3.0 (2026-12-30)">v3.0</span>
+      <span class="ver-chip" id="verChip" title="버전 v3.0.1 (2026-12-30)">v3.0.1</span>
       <button type="button" class="icon-btn" id="installBtn" aria-label="홈 화면에 추가하는 방법 보기">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.6v6.2m0 0l-2.2-2.2M12 13.8l2.2-2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
   </div>
 </header>
+
+<nav class="tabbar" role="tablist" aria-label="새벽출조 메뉴">
+  <button type="button" role="tab" id="tab-home" data-tab="home" aria-selected="true" aria-controls="panel-home">
+    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 17.4c1.7-1.9 3.4-1.9 5.1 0s3.4 1.9 5.1 0 3.4-1.9 5.1 0 2-.4 2.7-1.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    오늘 바다
+  </button>
+  <button type="button" role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="panel-map">
+    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 4.5v13M15 6.5v13" stroke="currentColor" stroke-width="2.2"/></svg></span>
+    지도
+  </button>
+  <button type="button" role="tab" id="tab-law" data-tab="law" aria-selected="false" aria-controls="panel-law">
+    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5.4c2.7-1 5.3-.7 8 .9 2.7-1.6 5.3-1.9 8-.9V19c-2.7-1-5.3-.7-8 .9-2.7-1.6-5.3-1.9-8-.9V5.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6.3v13.5" stroke="currentColor" stroke-width="2.2"/></svg></span>
+    법령·도감
+  </button>
+  <button type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" aria-controls="panel-guide">
+    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 6.5a3.5 3.5 0 014.9 4.9l-8 8-5.8 1 1-5.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 8.5l3 3" stroke="currentColor" stroke-width="2.2"/></svg></span>
+    도구·가이드
+  </button>
+  <button type="button" role="tab" id="tab-log" data-tab="log" aria-selected="false" aria-controls="panel-log">
+    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="3.4" width="14" height="17.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 8.2h6M9 12h6M9 15.8h3.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    조황 일지
+  </button>
+  <button type="button" role="tab" id="tab-more" data-more="1" aria-selected="false" aria-haspopup="dialog" aria-controls="moreSheet">
+    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18.5" cy="12" r="1.8" fill="currentColor"/></svg></span>
+    더보기
+  </button>
+</nav>
 
 <main>
 
@@ -302,7 +329,7 @@
       </svg>
       <div class="hero-in">
         <div class="hero-txt">
-          <p class="kicker" style="color:var(--sea3)">새벽출조 공식 웹앱 · 버전 v3.0</p>
+          <p class="kicker" style="color:var(--sea3)">새벽출조 공식 웹앱 · 버전 v3.0.1</p>
           <h1 class="hero-title">오늘 바다, 갈까?</h1>
           <p class="hero-sub">실시간 날씨·물때로 계산한 <b>새벽출조 지수</b>와 포인트 지도·도감·도구까지 한 곳에.</p>
         </div>
@@ -409,7 +436,7 @@
       </div>
     </div>
 
-    <p class="sub-note" style="padding:0 4px">새벽출조 v3.0 · 포인트 54곳 · 가이드 20편 · 금지체장·금어기 34종 · 채비 도해 7종 · 출조 도구 5종 · 사진 조황 일지 · 2D 찌낚시 미니게임</p>
+    <p class="sub-note" style="padding:0 4px">새벽출조 v3.0.1 · 포인트 54곳 · 가이드 20편 · 금지체장·금어기 34종 · 채비 도해 7종 · 출조 도구 5종 · 사진 조황 일지 · 2D 찌낚시 미니게임</p>
   </section>
 
   <!-- ══════════ 2. 포인트 지도 ══════════ -->
@@ -819,39 +846,13 @@
     <svg width="46" height="46" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#mascot"></use></svg>
     <div>
       <p class="foot-name">새벽출조</p>
-      <p class="foot-desc">오늘 바다 · 포인트 지도 · 법령·도감 34종 · 도구 5종 · 가이드 20편 · 도해 7종 · 조황 일지 · 미니게임<br>버전 v3.0 (2026-12-30) · 기준일 2026-12-30</p>
+      <p class="foot-desc">오늘 바다 · 포인트 지도 · 법령·도감 34종 · 도구 5종 · 가이드 20편 · 도해 7종 · 조황 일지 · 미니게임<br>버전 v3.0.1 (2026-12-30) · 기준일 2026-12-30</p>
     </div>
   </div>
   <p class="foot-note">법령·금어기·금지체장은 국가법령정보센터·해양수산부 자료 기준이며 지역 고시·조례로 달라질 수 있어요. 포인트 좌표는 참고용이며 출조 전 최신 내용과 현장 안전을 꼭 확인하세요.</p>
   <p class="foot-note">이 웹앱은 새벽출조 오리지널로 제작했어요. 조황 일지·사진·출석·게임 기록은 기기 브라우저에만 저장되고 서버로 보내지 않아요.</p>
 </footer>
 
-<nav class="tabbar" role="tablist" aria-label="새벽출조 메뉴">
-  <button type="button" role="tab" id="tab-home" data-tab="home" aria-selected="true" aria-controls="panel-home">
-    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 17.4c1.7-1.9 3.4-1.9 5.1 0s3.4 1.9 5.1 0 3.4-1.9 5.1 0 2-.4 2.7-1.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-    오늘 바다
-  </button>
-  <button type="button" role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="panel-map">
-    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 4.5v13M15 6.5v13" stroke="currentColor" stroke-width="2.2"/></svg></span>
-    지도
-  </button>
-  <button type="button" role="tab" id="tab-law" data-tab="law" aria-selected="false" aria-controls="panel-law">
-    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5.4c2.7-1 5.3-.7 8 .9 2.7-1.6 5.3-1.9 8-.9V19c-2.7-1-5.3-.7-8 .9-2.7-1.6-5.3-1.9-8-.9V5.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6.3v13.5" stroke="currentColor" stroke-width="2.2"/></svg></span>
-    법령·도감
-  </button>
-  <button type="button" role="tab" id="tab-guide" data-tab="guide" aria-selected="false" aria-controls="panel-guide">
-    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 6.5a3.5 3.5 0 014.9 4.9l-8 8-5.8 1 1-5.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 8.5l3 3" stroke="currentColor" stroke-width="2.2"/></svg></span>
-    도구·가이드
-  </button>
-  <button type="button" role="tab" id="tab-log" data-tab="log" aria-selected="false" aria-controls="panel-log">
-    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="5" y="3.4" width="14" height="17.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 8.2h6M9 12h6M9 15.8h3.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-    조황 일지
-  </button>
-  <button type="button" role="tab" id="tab-more" data-more="1" aria-selected="false" aria-haspopup="dialog" aria-controls="moreSheet">
-    <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18.5" cy="12" r="1.8" fill="currentColor"/></svg></span>
-    더보기
-  </button>
-</nav>
 
 <!-- 가이드 상세 -->
 <dialog id="guideSheet" class="sheet" aria-labelledby="gsTitle">
@@ -974,7 +975,11 @@
       <div class="field">
         <span class="f-label">사진 <em>선택 · 기기에만 저장</em></span>
         <div class="photo-field">
-          <input type="file" id="fPhoto" accept="image/*" capture="environment" aria-label="조황 사진 고르기">
+          <input type="file" id="fPhoto" accept="image/*" capture="environment" aria-label="조황 사진 고르기" tabindex="-1">
+          <div class="photo-pick-row">
+            <button type="button" class="btn btn--soft btn--sm" id="fPhotoPick">📷 사진 고르기</button>
+            <span class="photo-pick-file" id="fPhotoFileName">선택된 사진 없음</span>
+          </div>
           <p class="photo-hint" id="fPhotoHint">사진을 고르면 480px 이하 썸네일로 줄여서 이 기기에만 저장해요.</p>
           <div class="photo-prev-wrap" id="fPhotoWrap" hidden>
             <img class="photo-prev" id="fPhotoPrev" alt="고른 사진 미리보기">
@@ -1025,7 +1030,7 @@
   <div class="sheet-in">
     <header class="sheet-head">
       <div class="sheet-head-txt">
-        <p class="sheet-kicker">새벽출조 v3.0</p>
+        <p class="sheet-kicker">새벽출조 v3.0.1</p>
         <h2 id="moreTitle">더보기</h2>
         <div class="sheet-chips"><span class="badge badge--muted">기준일 2026-12-30</span><span class="badge badge--sea">오프라인 OK</span></div>
       </div>
@@ -1042,7 +1047,7 @@
         <li><a class="drawer-btn" href="https://www.youtube.com/@dawnfishingtrip-1986" target="_blank" rel="noopener"><span class="di">📺</span><span>새벽출조 유튜브<small>@dawnfishingtrip-1986</small></span><span class="arrow">→</span></a></li>
         <li><button type="button" class="drawer-btn" data-offline-refresh="1"><span class="di">📴</span><span>오프라인 저장 상태<small>앱 셸·데이터는 오프라인으로 열려요</small></span><span class="arrow">→</span></button></li>
       </ul>
-      <p class="drawer-meta" id="moreMeta">새벽출조 v3.0 · 기준일 2026-12-30<br>조황 일지·사진·출석·게임 기록은 이 기기 브라우저에만 저장돼요.</p>
+      <p class="drawer-meta" id="moreMeta">새벽출조 v3.0.1 · 기준일 2026-12-30<br>조황 일지·사진·출석·게임 기록은 이 기기 브라우저에만 저장돼요.</p>
     </div>
   </div>
 </dialog>

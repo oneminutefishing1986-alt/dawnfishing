@@ -345,6 +345,19 @@ function renderTideCalc(){
     nextEl.textContent = '오늘 남은 물돌이 구간이 없어요. 내일 날짜를 골라 확인해 보세요.';
   }
 }
+function syncTideRegion(){
+  /* 홈 해역 선택(dawn.region.v3)을 물때 계산기 셀렉트·결과에 반영 */
+  var sel = $('#tcRegion'), dateEl = $('#tcDate');
+  if (!sel || !dateEl) return;
+  var R = window.DAWN_REGIONS || [];
+  var saved = 'sokcho';
+  try { saved = localStorage.getItem('dawn.region.v3') || 'sokcho'; } catch (e) {}
+  if (!R.some(function(r){ return r.id === saved; })) saved = 'sokcho';
+  if (!tcState.date) tcState.date = DU.kstISO();
+  tcState.regionId = saved;
+  sel.value = saved;
+  renderTideCalc();
+}
 function initTideCalc(){
   var dateEl = $('#tcDate'), sel = $('#tcRegion');
   if (!dateEl || !sel) return;
@@ -363,7 +376,10 @@ function initTideCalc(){
   sel.addEventListener('change', function(){ tcState.regionId = sel.value; renderTideCalc(); });
   var nb = $('#tcNotify'), ob = $('#tcNotifyOff');
   if (nb) nb.addEventListener('click', scheduleTideNotify);
-  if (ob) ob.addEventListener('click', clearTideNotify);
+  if (ob) ob.addEventListener('click', function(){ clearTideNotify(); });
+  /* 홈에서 해역을 바꾸면 바로 따라오게 */
+  window.addEventListener('dawn:regionchange', syncTideRegion);
+  window.addEventListener('storage', function(e){ if (e && e.key === 'dawn.region.v3') syncTideRegion(); });
   renderTideCalc();
 }
 function clearTideNotify(silent){
@@ -657,6 +673,6 @@ function init(){
 
 return {
   init: init, setSubtab: setSubtab, openGuide: openGuide, openDiagram: openDiagram,
-  updateCalc: updateCalc, renderChecklist: renderChecklist, renderTideCalc: renderTideCalc
+  updateCalc: updateCalc, renderChecklist: renderChecklist, renderTideCalc: renderTideCalc, syncTideRegion: syncTideRegion
 };
 })();

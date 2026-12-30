@@ -31,6 +31,7 @@ function go(name, fromInit){
   try { sessionStorage.setItem(TAB_KEY, name); } catch (e) {}
   if (!fromInit) window.scrollTo(0, 0);
   if (name === 'home' && window.DawnWeather) window.DawnWeather.onShow();
+  if (name === 'guide' && window.DawnTools && window.DawnTools.syncTideRegion) window.DawnTools.syncTideRegion();
   if (name === 'map' && window.DawnMap) window.DawnMap.onShow();
   if (name === 'log' && window.DawnLog) window.DawnLog.onShow();
   if (name === 'game' && window.DawnGame){ window.DawnGame.enter(); window.DawnGame.refreshWeather(); }

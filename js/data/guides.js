@@ -1008,7 +1008,7 @@ var TOOLDATA = {
         }
       },
       "carbon": {
-        "name": "카본(플루오로카본)",
+        "name": "카본(플루오로)",
         "density": 1.78,
         "densityText": "침력 강함(물에 가라앉음)",
         "stretch": "10~15%",
