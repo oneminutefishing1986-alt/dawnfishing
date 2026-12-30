@@ -1,0 +1,19 @@
+{
+  "name": "새벽출조 — 오늘 바다 · 포인트 지도 · 금지체장 도감",
+  "short_name": "새벽출조",
+  "description": "새벽출조 공식 웹앱 v3. 실시간 바람·파고·물때와 새벽출조 지수, 전국 포인트 지도, 금지체장·금어기 도감, 출조 도구, 가이드, 조황 일지, 미니게임.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#BFE5F4",
+  "theme_color": "#BFE5F4",
+  "categories": ["sports", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
