@@ -4,7 +4,7 @@
    - 이미지·아이콘은 캐시 우선(없으면 네트워크 → 캐시 저장)
    - 외부 API(Open-Meteo) · 지도 타일 · Leaflet CDN 은 건드리지 않아요
    ═══════════════════════════════════════════════════════════════ */
-var CACHE_NAME = 'dawnfishing-v3.0.1';
+var CACHE_NAME = 'dawnfishing-v3.0.2';
 var ASSETS = [
   './index.html',
   './manifest.webmanifest',

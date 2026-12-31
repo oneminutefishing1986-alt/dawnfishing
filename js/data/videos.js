@@ -92,12 +92,32 @@ window.DAWN_VIDEOS = {
       "art": "sc-tide"
     },
     {
+      "id": "sh_mulchi",
+      "kind": "short",
+      "badge": "쇼츠",
+      "title": "겨울 숭어 vs 밀치(가숭어) 구분법",
+      "sub": "눈 하나면 3초! 구분 포인트",
+      "vid": "LhEuAl8lXX4",
+      "date": "2026-12-30",
+      "art": "sc-knot"
+    },
+    {
+      "id": "sh_light",
+      "kind": "short",
+      "badge": "쇼츠",
+      "title": "집어등 켜면 진짜 몰려올까?",
+      "sub": "초록 vs 흰색 · 끄는 타이밍",
+      "vid": "YV59oN8D9FQ",
+      "date": "2026-12-30",
+      "art": "sc-lure"
+    },
+    {
       "id": "lf5",
       "kind": "long",
       "badge": "롱폼 5편",
       "title": "어항 낚시 진짜 다시 허용될까?",
       "sub": "2026-12-28 새 개정안(2224481) 총정리",
-      "vid": "",
+      "vid": "eNhpqNxEbko",
       "date": "2026-12-30",
       "art": "sc-floats"
     }
