@@ -112,6 +112,16 @@ window.DAWN_VIDEOS = {
       "art": "sc-lure"
     },
     {
+      "id": "sh_mof",
+      "kind": "short",
+      "badge": "쇼츠",
+      "title": "어항 낚시, 다시 허용된다?",
+      "sub": "해수부 12.30 발표 1분 정리",
+      "vid": "IzcXrSjqSXo",
+      "date": "2026-12-31",
+      "art": "sc-sinker"
+    },
+    {
       "id": "lf5",
       "kind": "long",
       "badge": "롱폼 5편",
